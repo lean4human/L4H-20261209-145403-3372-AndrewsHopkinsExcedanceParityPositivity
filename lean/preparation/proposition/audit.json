@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equal consecutive parts are allowed by ≥. The empty list represents size zero, and the inequality is asserted only at sizes at least twelve.",
+      "clause": "partitions",
+      "conclusion": "Each paper partition is represented by its multiset of parts and recovered as the same weakly decreasing list. The representation preserves all part values and occurrences.",
+      "definitions": "Mathlib partitions carry a multiset of positive natural parts with sum n. Sorting by ≥ gives its weakly decreasing list and retains the multiplicity of each part.",
+      "dependencies": "Mathlib.Combinatorics.Enumerative.Partition.Basic supplies the partition carrier and multiset of parts used for the decreasing sort.",
+      "hypotheses": "The positivity of the parts and sum constraint are supplied by Nat.Partition n. There is no distinctness requirement or additional restriction on part sizes.",
+      "nonvacuity": "At every size n covered by the assertion, the list of n copies of 1 is an integer partition. It also illustrates why retaining multiplicities matters.",
+      "quantifiers": "For each natural size n, the definition accepts every element of Nat.Partition n. The size threshold applies only to the final assertion.",
+      "scope_and_credit": "This carrier expresses the definition in the opening paragraph of §1 on p. 1 of Andrews and Hopkins, with weak ordering used to recover the sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first Lean index is zero and compares its part to 1. The last Lean index compares its part to t. At any fixed point λᵢ = i the filter rejects that position.",
+      "clause": "excedance",
+      "conclusion": "Filtering by the strict comparison and taking the finset cardinality gives exactly the number of indices i at which λᵢ exceeds i.",
+      "definitions": "List.get retrieves the part at the zero-based Lean index i. The predicate compares that part strictly to the corresponding one-based index i.val + 1.",
+      "dependencies": "The statistic uses the decreasing multiset sort, the finite list index type, List.get and finite-set filtering and cardinality.",
+      "hypotheses": "The input list is the decreasing list of all parts. The Fin index supplies the bound required by List.get and ranges only over positions of that list.",
+      "nonvacuity": "For n ≥ 12 the partition (n) has one position and it is an excedance. The partition of n into ones has zero excedances.",
+      "quantifiers": "For each partition, Fin of the list length enumerates each valid position once. Adding one to i.val gives exactly the paper positions from 1 to t.",
+      "scope_and_credit": "Definition 5 on p. 2 of Andrews and Hopkins assigns excedance to λᵢ > i and deficiency to λᵢ < i. The filter counts the excedance statistic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is even, so a partition with no excedances contributes to E(n). The original target includes n = 12, whose Table 1 even entry is 40.",
+      "clause": "even-count",
+      "conclusion": "The cardinality is E(n), the total number of partitions in the even excedance class at size n.",
+      "definitions": "Even is applied to the natural number of excedance positions in a partition. Fintype.card counts the elements of that subtype.",
+      "dependencies": "Mathlib supplies the finite partition carrier and Even on naturals. The local classical context permits the cardinality of the filtered subtype.",
+      "hypotheses": "The sole filter on Nat.Partition n in evenCount is Even of the excedance count. There is no filter on the parity of n or on the parts.",
+      "nonvacuity": "For each n ≥ 12 the partition with n parts equal to 1 has zero excedances and belongs to the even subtype.",
+      "quantifiers": "At each natural size n, the subtype ranges over all partitions of n and retains each partition whose excedance count is even.",
+      "scope_and_credit": "The even class comes from the parity discussion around Corollary 7 and the row labelled even in Table 1 on p. 5 of Andrews and Hopkins. The count uses Definition 5 directly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero excedances contribute nothing to the odd class. The original target includes n = 12, whose Table 1 odd entry is 37.",
+      "clause": "odd-count",
+      "conclusion": "The cardinality is O(n), the total number of partitions in the odd excedance class at size n.",
+      "definitions": "Odd is applied to the natural number of excedance positions in a partition. Fintype.card counts the elements of that subtype.",
+      "dependencies": "Mathlib supplies the finite partition carrier and Odd on naturals. The local classical context permits the cardinality of the filtered subtype.",
+      "hypotheses": "The sole filter on Nat.Partition n in oddCount is Odd of the excedance count, using the same carrier and statistic as evenCount.",
+      "nonvacuity": "For each n ≥ 12 the singleton partition (n) has one excedance because n > 1. It belongs to the odd subtype.",
+      "quantifiers": "At each natural size n, the subtype ranges over all partitions of n and retains each partition whose excedance count is odd.",
+      "scope_and_credit": "The odd class comes from the parity discussion around Corollary 7 and the row labelled odd in Table 1 on p. 5 of Andrews and Hopkins. The count uses Definition 5 directly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The statement includes n = 12, where Table 1 gives 40 − 37 = 3, and places no obligation at n = 11, where the table gives 26 − 30 = −4.",
+      "clause": "universal-positivity",
+      "conclusion": "Strict positivity of E(n) − O(n) as an integer difference is equivalent to the strict natural-number comparison evenCount n > oddCount n.",
+      "definitions": "E(n) and O(n) count even and odd excedance classes among all partitions of the same n. Table 1 fixes the difference as E(n) minus O(n).",
+      "dependencies": "The statement uses the two subtype cardinalities and the order on naturals. The arithmetic direction comes from Table 1, whose signed entries resolve the inconsistency in the printed Corollary 7 formulas.",
+      "hypotheses": "The only premise on the size in the universal statement is 12 ≤ n. No finite computational range or assumption about a generating function enters the target.",
+      "nonvacuity": "The bound has witnesses including 12 and 28, and the two classes have explicit members at every size satisfying it. The statement therefore asserts a genuine comparison.",
+      "quantifiers": "The source suggestion ranges over every integer n ≥ 12. A universal natural quantifier with the premise 12 ≤ n gives exactly that range and has no upper bound.",
+      "scope_and_credit": "Andrews and Hopkins report this computation-based suggestion after the proof of Corollary 7 on p. 4. TrureTuring separately refutes the assertion with full counts at size 28 in the pinned result declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7a6f96323cd669a3b86652c05a83bd506b61590e76a936d6b979407bddd3ef95",
+  "repository": "lean4human/L4H-20261209-145403-3372-AndrewsHopkinsExcedanceParityPositivity",
+  "reviewer_operation": "site-review-7l9h8aMPMA1fau_9CUubLlri3YRuEokCM4AjhlxSv_w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses cover the complete suggested assertion following Corollary 7. They account for the partition carrier, each admissible position and its strict excedance test, both parity cardinalities, and the inclusive lower bound and strict direction of the universal comparison. Section 1 and Definition 5 establish the carrier and statistic, and Table 1 establishes the meaning of the signed difference. The source gives initial computations for this suggestion. The later TrureTuring refutation addresses the same universal proposition.",
+  "source_digest": "b64360943142ba4e19c3eafc8ba84a76005619013c8e113d0224ee0a3b4eb239",
+  "target_id": "proposition"
+}

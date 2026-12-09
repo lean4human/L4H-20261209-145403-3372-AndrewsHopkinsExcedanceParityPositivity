@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write each \\(\\lambda\\in P(n)\\) as a finite weakly decreasing list of positive integers \\(\\lambda=(\\lambda_1,\\ldots,\\lambda_t)\\) whose sum is \\(n\\).",
+      "id": "partitions",
+      "lean_fragment": "def AndrewsHopkinsExcedanceParity.decreasingParts {n : ℕ}\n    (p : Nat.Partition n) : List ℕ :=\n  p.parts.sort (· ≥ ·)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{exc}(\\lambda)=\\#\\{i\\in\\{1,\\ldots,t\\}:\\lambda_i>i\\}.",
+      "id": "excedance",
+      "lean_fragment": "def AndrewsHopkinsExcedanceParity.excedances {n : ℕ} (p : Nat.Partition n) : ℕ :=\n  (Finset.univ.filter\n    (fun i : Fin (AndrewsHopkinsExcedanceParity.decreasingParts p).length =>\n      (AndrewsHopkinsExcedanceParity.decreasingParts p).get i > i.val + 1)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(E(n)\\) and \\(O(n)\\) count the partitions in \\(P(n)\\) with even and odd \\(\\operatorname{exc}(\\lambda)\\), respectively.",
+      "id": "even-count",
+      "lean_fragment": "noncomputable def AndrewsHopkinsExcedanceParity.evenCount (n : ℕ) : ℕ := by\n  classical\n  exact Fintype.card {p : Nat.Partition n // Even (AndrewsHopkinsExcedanceParity.excedances p)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(E(n)\\) and \\(O(n)\\) count the partitions in \\(P(n)\\) with even and odd \\(\\operatorname{exc}(\\lambda)\\), respectively.",
+      "id": "odd-count",
+      "lean_fragment": "noncomputable def AndrewsHopkinsExcedanceParity.oddCount (n : ℕ) : ℕ := by\n  classical\n  exact Fintype.card {p : Nat.Partition n // Odd (AndrewsHopkinsExcedanceParity.excedances p)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does \\(E(n)>O(n)\\) hold for every natural number \\(n\\ge 12\\)?",
+      "id": "universal-positivity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 12 ≤ n →\n    AndrewsHopkinsExcedanceParity.evenCount n > AndrewsHopkinsExcedanceParity.oddCount n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-318fe360740d99720f4d228ce742a59da61c311a",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target makes the suggested inequality precise with all integer partitions of each size and with cardinalities of the two excedance parity classes.",
+      "credit": "George Andrews and Brian Hopkins make the suggestion in arXiv:2611.00435v1, §2, p. 4. The separate TrureTuring result at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 refutes it at n = 28.",
+      "motivation": "Table 1 shows the even count passing the odd count at n = 12. Andrews and Hopkins ask through a computation-based suggestion whether this strict advantage persists at every larger size.",
+      "statement": "For a natural number \\(n\\ge 12\\), let \\(P(n)\\) be the set of integer partitions of \\(n\\). Write each \\(\\lambda\\in P(n)\\) as a finite weakly decreasing list of positive integers \\(\\lambda=(\\lambda_1,\\ldots,\\lambda_t)\\) whose sum is \\(n\\). The number of excedances of \\(\\lambda\\) is\n\\[\n\\operatorname{exc}(\\lambda)=\\#\\{i\\in\\{1,\\ldots,t\\}:\\lambda_i>i\\}.\n\\]\nLet \\(E(n)\\) and \\(O(n)\\) count the partitions in \\(P(n)\\) with even and odd \\(\\operatorname{exc}(\\lambda)\\), respectively. Does \\(E(n)>O(n)\\) hold for every natural number \\(n\\ge 12\\)?",
+      "title": "Is the even-minus-odd excedance count positive for all n ≥ 12? (Andrews–Hopkins)"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 目标将这一猜测写成自然数上的全称不等式，并用全部整数分拆的奇偶子类型基数表达两类计数。",
+      "credit": "George Andrews 与 Brian Hopkins 在 arXiv:2611.00435v1 第 2 节第 4 页提出这一猜测。TrureTuring 在固定提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 中给出 n = 28 的否证。",
+      "motivation": "表 1 的数据在 n = 12 首次从负差转为正差。Andrews 与 Hopkins 据计算提出，这一严格的奇偶计数优势可能延续到所有更大的规模。",
+      "statement": "对自然数 \\(n\\ge 12\\)，令 \\(P(n)\\) 为 \\(n\\) 的所有整数分拆组成的集合。把每个 \\(\\lambda\\in P(n)\\) 写成总和为 \\(n\\) 的有限弱递减正整数列 \\(\\lambda=(\\lambda_1,\\ldots,\\lambda_t)\\)。定义 \\(\\lambda\\) 的超越位数为\n\\[\n\\operatorname{exc}(\\lambda)=\\#\\{i\\in\\{1,\\ldots,t\\}:\\lambda_i>i\\}.\n\\]\n令 \\(E(n)\\) 和 \\(O(n)\\) 分别为 \\(P(n)\\) 中超越位数为偶数和奇数的分拆数。是否对每个自然数 \\(n\\ge 12\\) 都有 \\(E(n)>O(n)\\)？",
+      "title": "整数分拆中超越位数为偶数与奇数的分拆数之差是否对所有 n ≥ 12 为正？（Andrews–Hopkins）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-145403-3372-AndrewsHopkinsExcedanceParityPositivity",
+  "review_scope": {
+    "boundary_cases": "The lower endpoint n = 12 is included and n below 12 is excluded by the implication. Equality λᵢ = i does not contribute to the statistic. The empty partition at size zero is outside the asserted comparison.",
+    "correspondence": {
+      "conclusion": "For every eligible size, the paper suggests that the even count exceeds the odd count. At n = 12 the signed difference in Table 1 is 40 − 37 = 3, fixing the direction.",
+      "correspondence": "Nat.Partition n represents all partitions of n. Sorting its parts by ≥ and comparing list entries to i.val + 1 preserves the paper statistic. Fintype.card gives the sizes of the Even and Odd subtypes, and the target compares their sizes in the source direction.",
+      "definitions": "The opening of §1 defines partitions as weakly decreasing sequences of positive parts with sum n. Definition 5 on p. 2 defines an excedance by λᵢ > i. The parity classes group all partitions by the parity of the number of those positions.",
+      "hypotheses": "The natural size n is constrained by the inclusive lower bound 12. Every partition of n is eligible for one of the two parity classes.",
+      "reviewer": "site-review-7l9h8aMPMA1fau_9CUubLlri3YRuEokCM4AjhlxSv_w",
+      "scope": "The target covers the full universal positivity suggestion in the paragraph after Corollary 7. The suggestion is attributable to the paper authors and the counterexample at n = 28 to the separately cited TrureTuring result.",
+      "source_statement": "On printed p. 4 of §2, the paragraph following the proof of Corollary 7 says “Computations suggest that the difference remains positive for n ≥ 12.” Table 1 on p. 5 gives the initial parity counts."
+    },
+    "dependencies": "The frozen file imports Mathlib partition, finite cardinality and parity definitions. Table 1 fixes the direction of the comparison despite the sign inconsistency between the printed parity formulas and the displayed difference in Corollary 7.",
+    "domains": "The size n and the parts are natural numbers. Nat.Partition n makes each part positive and their sum n. Valid positions are identified with the Fin type of the sorted list length.",
+    "nonvacuity": "The bound holds already at n = 12. At every n in scope the partition of n into ones lies in the even class and the singleton partition (n) lies in the odd class.",
+    "preparer": "site-publication-318fe360740d99720f4d228ce742a59da61c311a",
+    "reviewer": "site-review-7l9h8aMPMA1fau_9CUubLlri3YRuEokCM4AjhlxSv_w",
+    "source_sha256": "b64360943142ba4e19c3eafc8ba84a76005619013c8e113d0224ee0a3b4eb239",
+    "target_digest": "22405d909e44e6d297444f7e7c20f200701d8fa3614ceab91c64f33e401531f6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "George Andrews",
+      "Brian Hopkins"
+    ],
+    "locator": "arXiv:2611.00435v1. §2, printed p. 4, the paragraph after the proof of Corollary 7 introducing Table 1 (printed p. 5). HTML anchor S2.p7.1.",
+    "path": "README.md",
+    "prior_credit": "Andrews and Hopkins propose the inequality on the basis of initial computations in §2. TrureTuring contributors refute it in D5.S3.Combinatorics.Partitions.AndrewsHopkinsExcedanceParityRefutation.result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5. The full counts at n = 28 are E(28) = 1850 and O(28) = 1868.",
+    "revision": "318fe360740d99720f4d228ce742a59da61c311a",
+    "sha256": "b64360943142ba4e19c3eafc8ba84a76005619013c8e113d0224ee0a3b4eb239"
+  },
+  "source_digest": "b64360943142ba4e19c3eafc8ba84a76005619013c8e113d0224ee0a3b4eb239",
+  "sources": {
+    "README.md": {
+      "sha256": "b64360943142ba4e19c3eafc8ba84a76005619013c8e113d0224ee0a3b4eb239"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Enumerative.Partition.Basic\nimport Mathlib.Data.Fintype.Card\nimport Mathlib.Algebra.Ring.Parity\n\n/-- All parts in weakly decreasing order, with multiplicities. -/\ndef AndrewsHopkinsExcedanceParity.decreasingParts {n : ℕ}\n    (p : Nat.Partition n) : List ℕ :=\n  p.parts.sort (· ≥ ·)\n\n/-- The number of one-based positions where a part exceeds its index. -/\ndef AndrewsHopkinsExcedanceParity.excedances {n : ℕ} (p : Nat.Partition n) : ℕ :=\n  (Finset.univ.filter\n    (fun i : Fin (AndrewsHopkinsExcedanceParity.decreasingParts p).length =>\n      (AndrewsHopkinsExcedanceParity.decreasingParts p).get i > i.val + 1)).card\n\n/-- The number of partitions with an even excedance count. -/\nnoncomputable def AndrewsHopkinsExcedanceParity.evenCount (n : ℕ) : ℕ := by\n  classical\n  exact Fintype.card {p : Nat.Partition n // Even (AndrewsHopkinsExcedanceParity.excedances p)}\n\n/-- The number of partitions with an odd excedance count. -/\nnoncomputable def AndrewsHopkinsExcedanceParity.oddCount (n : ℕ) : ℕ := by\n  classical\n  exact Fintype.card {p : Nat.Partition n // Odd (AndrewsHopkinsExcedanceParity.excedances p)}\n\n/-- Andrews–Hopkins, the positivity assertion following Corollary 7. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 12 ≤ n →\n    AndrewsHopkinsExcedanceParity.evenCount n > AndrewsHopkinsExcedanceParity.oddCount n\n",
+    "state": "preparing",
+    "target_digest": "22405d909e44e6d297444f7e7c20f200701d8fa3614ceab91c64f33e401531f6"
+  },
+  "target_id": "proposition"
+}
