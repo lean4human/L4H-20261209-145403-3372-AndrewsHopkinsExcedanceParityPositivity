@@ -24,6 +24,30 @@
           "value": "原文给出了两个奇偶类别的生成函数。本题考察从 n = 12 开始观察到的正差能否延续到所有更大的整数。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower endpoint n = 12 is included and n below 12 is excluded by the implication. Equality λᵢ = i does not contribute to the statistic. The empty partition at size zero is outside the asserted comparison.",
+        "correspondence": {
+          "conclusion": "For every eligible size, the paper suggests that the even count exceeds the odd count. At n = 12 the signed difference in Table 1 is 40 − 37 = 3, fixing the direction.",
+          "correspondence": "Nat.Partition n represents all partitions of n. Sorting its parts by ≥ and comparing list entries to i.val + 1 preserves the paper statistic. Fintype.card gives the sizes of the Even and Odd subtypes, and the target compares their sizes in the source direction.",
+          "definitions": "The opening of §1 defines partitions as weakly decreasing sequences of positive parts with sum n. Definition 5 on p. 2 defines an excedance by λᵢ > i. The parity classes group all partitions by the parity of the number of those positions.",
+          "hypotheses": "The natural size n is constrained by the inclusive lower bound 12. Every partition of n is eligible for one of the two parity classes.",
+          "reviewer": "site-review-7l9h8aMPMA1fau_9CUubLlri3YRuEokCM4AjhlxSv_w",
+          "scope": "The target covers the full universal positivity suggestion in the paragraph after Corollary 7. The suggestion is attributable to the paper authors and the counterexample at n = 28 to the separately cited TrureTuring result.",
+          "source_statement": "On printed p. 4 of §2, the paragraph following the proof of Corollary 7 says “Computations suggest that the difference remains positive for n ≥ 12.” Table 1 on p. 5 gives the initial parity counts."
+        },
+        "dependencies": "The frozen file imports Mathlib partition, finite cardinality and parity definitions. Table 1 fixes the direction of the comparison despite the sign inconsistency between the printed parity formulas and the displayed difference in Corollary 7.",
+        "domains": "The size n and the parts are natural numbers. Nat.Partition n makes each part positive and their sum n. Valid positions are identified with the Fin type of the sorted list length.",
+        "evidence": {
+          "audit_sha256": "29cf58d6c155233211b2df217652b976935d82c2d73b1d1844298ca76c525142",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7a6f96323cd669a3b86652c05a83bd506b61590e76a936d6b979407bddd3ef95"
+        },
+        "nonvacuity": "The bound holds already at n = 12. At every n in scope the partition of n into ones lies in the even class and the singleton partition (n) lies in the odd class.",
+        "preparer": "site-publication-318fe360740d99720f4d228ce742a59da61c311a",
+        "reviewer": "site-review-7l9h8aMPMA1fau_9CUubLlri3YRuEokCM4AjhlxSv_w",
+        "source_sha256": "b64360943142ba4e19c3eafc8ba84a76005619013c8e113d0224ee0a3b4eb239",
+        "target_digest": "22405d909e44e6d297444f7e7c20f200701d8fa3614ceab91c64f33e401531f6"
+      },
       "source": {
         "authors": [
           "George Andrews",
@@ -35,7 +59,7 @@
         "revision": "318fe360740d99720f4d228ce742a59da61c311a",
         "sha256": "b64360943142ba4e19c3eafc8ba84a76005619013c8e113d0224ee0a3b4eb239"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "22405d909e44e6d297444f7e7c20f200701d8fa3614ceab91c64f33e401531f6"
     }
   }
